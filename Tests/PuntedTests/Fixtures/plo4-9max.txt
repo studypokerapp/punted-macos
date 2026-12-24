@@ -1,0 +1,45 @@
+Poker Hand #TEST0003: Tournament #900002, Big Six PLO Pot Limit - Level5 (100/200(25)) - 2026/12/22 22:00:00
+Table '7' 9-max Seat #7 is the button
+Seat 1: c1 (30,000 in chips)
+Seat 2: c2 (30,000 in chips)
+Seat 3: c3 (30,000 in chips)
+Seat 4: Hero (30,000 in chips)
+Seat 5: c5 (30,000 in chips)
+Seat 6: c6 (30,000 in chips)
+Seat 7: c7 (30,000 in chips)
+Seat 8: c8 (30,000 in chips)
+Seat 9: c9 (30,000 in chips)
+c1: posts the ante 25
+c2: posts the ante 25
+c3: posts the ante 25
+Hero: posts the ante 25
+c5: posts the ante 25
+c6: posts the ante 25
+c7: posts the ante 25
+c8: posts the ante 25
+c9: posts the ante 25
+c8: posts small blind 100
+c9: posts big blind 200
+*** HOLE CARDS ***
+Dealt to Hero [9h 8h 7d 6d]
+c1: folds
+c2: folds
+c3: folds
+Hero: calls 200
+c5: folds
+c6: folds
+c7: folds
+c8: folds
+c9: checks
+*** FLOP *** [Th 6s 2h]
+c9: checks
+Hero: bets 725
+c9: folds
+Uncalled bet (725) returned to Hero
+*** SHOWDOWN ***
+Hero collected 725 from pot
+*** SUMMARY ***
+Total pot 725 | Rake 0 | Jackpot 0 | Bingo 0 | Fortune 0 | Tax 0
+Board [Th 6s 2h]
+Seat 4: Hero collected (725)
+Seat 9: c9 (big blind) folded on the Flop

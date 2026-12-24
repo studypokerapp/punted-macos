@@ -1,0 +1,32 @@
+Poker Hand #TESTHL1: PLO-5 Hi/Lo ($0.5/$1) - 2026/12/21 22:00:00
+Table 'PLOTest5' 6-max Seat #1 is the button
+Seat 1: v1 ($100 in chips)
+Seat 2: Hero ($100 in chips)
+Seat 3: v3 ($100 in chips)
+Hero: posts small blind $0.5
+v3: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [Ah 2h Kd Kc 9s]
+v1: folds
+Hero: raises $2 to $3
+v3: calls $2
+*** FLOP *** [3h 4d 8h]
+Hero: bets $6
+v3: calls $6
+*** TURN *** [3h 4d 8h] [Ks]
+Hero: checks
+v3: checks
+*** RIVER *** [3h 4d 8h Ks] [Qc]
+Hero: checks
+v3: checks
+*** SHOWDOWN ***
+Hero: shows [Ah 2h Kd Kc 9s]
+v3: shows [Qh Qd 5s 6c 7c]
+Hero collected $8.5 from pot
+v3 collected $8.5 from pot
+*** SUMMARY ***
+Total pot $18 | Rake $1 | Jackpot $0 | Bingo $0 | Fortune $0 | Tax $0
+Board [3h 4d 8h Ks Qc]
+Seat 1: v1 (button) folded before Flop
+Seat 2: Hero (small blind) showed [Ah 2h Kd Kc 9s] and won ($8.5)
+Seat 3: v3 (big blind) showed [Qh Qd 5s 6c 7c] and won ($8.5)

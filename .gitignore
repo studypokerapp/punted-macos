@@ -1,0 +1,8 @@
+.build/
+build/
+dist/
+*.xcodeproj
+.DS_Store
+# never commit real hand histories: they identify your opponents
+*.zip
+/hands/

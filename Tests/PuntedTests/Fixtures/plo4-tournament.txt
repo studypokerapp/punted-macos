@@ -1,0 +1,44 @@
+Poker Hand #TEST0001: Tournament #900001, Sample Bounty PLO Omaha Pot Limit - Level5(100/200(25)) - 2026/12/20 20:00:00
+Table '1' 6-max Seat #1 is the button
+Seat 1: Hero (20,000 in chips)
+Seat 2: a1 (20,000 in chips)
+Seat 3: a2 (20,000 in chips)
+Seat 4: a3 (20,000 in chips)
+Seat 5: a4 (20,000 in chips)
+Seat 6: a5 (20,000 in chips)
+Hero: posts the ante 25
+a1: posts the ante 25
+a2: posts the ante 25
+a3: posts the ante 25
+a4: posts the ante 25
+a5: posts the ante 25
+a1: posts small blind 100
+a2: posts big blind 200
+*** HOLE CARDS ***
+Dealt to Hero [Ah Kh Qs Js]
+a3: folds
+a4: folds
+a5: folds
+Hero: raises 650 to 850
+a1: folds
+a2: calls 650
+*** FLOP *** [Ts 9s 2d]
+a2: checks
+Hero: bets 1,950
+a2: calls 1,950
+*** TURN *** [Ts 9s 2d] [8c]
+a2: checks
+Hero: checks
+*** RIVER *** [Ts 9s 2d 8c] [3d]
+a2: bets 2,000
+Hero: calls 2,000
+*** SHOWDOWN ***
+a2: shows [Tc Th 4d 5c] (three of a kind, Tens)
+Hero: shows [Ah Kh Qs Js] (a straight, Eight to Queen)
+Hero collected 9,850 from pot
+*** SUMMARY ***
+Total pot 9,850 | Rake 0 | Jackpot 0 | Bingo 0 | Fortune 0 | Tax 0
+Board [Ts 9s 2d 8c 3d]
+Seat 1: Hero (button) showed [Ah Kh Qs Js] and won (9,850) with a straight
+Seat 2: a1 (small blind) folded before Flop
+Seat 3: a2 (big blind) showed [Tc Th 4d 5c] and lost with three of a kind

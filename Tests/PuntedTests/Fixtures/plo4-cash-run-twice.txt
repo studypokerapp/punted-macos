@@ -1,0 +1,36 @@
+Poker Hand #TEST0002: PLO ($0.5/$1) - 2026/12/21 21:00:00
+Table 'PLOGold1' 6-max Seat #1 is the button
+Seat 1: b1 ($30 in chips)
+Seat 2: Hero ($30 in chips)
+Seat 3: b3 ($100 in chips)
+Seat 4: b4 ($100 in chips)
+Hero: posts small blind $0.5
+b3: posts big blind $1
+b4: straddle $2
+*** HOLE CARDS ***
+Dealt to Hero [As Ad Ks Qd]
+b1: calls $2
+Hero: raises $7 to $9
+b3: folds
+b4: folds
+b1: calls $7
+*** FIRST FLOP *** [Ah 7c 2s]
+Hero: bets $21 and is all-in
+b1: calls $21 and is all-in
+Hero: shows [As Ad Ks Qd]
+b1: shows [7h 7d 8h 9d]
+*** FIRST TURN *** [Ah 7c 2s] [Kd]
+*** FIRST RIVER *** [Ah 7c 2s Kd] [3h]
+*** SECOND TURN *** [Ah 7c 2s] [7s]
+*** SECOND RIVER *** [Ah 7c 2s 7s] [9s]
+*** FIRST SHOWDOWN ***
+Hero collected $30.5 from pot
+*** SECOND SHOWDOWN ***
+b1 collected $30.5 from pot
+*** SUMMARY ***
+Total pot $63 | Rake $1.5 | Jackpot $0.5 | Bingo $0 | Fortune $0 | Tax $0
+Hand was run two times
+FIRST Board [Ah 7c 2s Kd 3h]
+SECOND Board [Ah 7c 2s 7s 9s]
+Seat 1: b1 (button) showed [7h 7d 8h 9d] and won ($30.5)
+Seat 2: Hero (small blind) showed [As Ad Ks Qd] and won ($30.5)
