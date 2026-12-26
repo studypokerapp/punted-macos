@@ -90,8 +90,13 @@ public struct SharedHand: Codable, Sendable, Equatable {
         try require((2...10).contains(seats.count), "bad number of players")
         try require(Set(seats.map(\.name)).count == seats.count, "players aren't unique")
         try require(seats.filter(\.hero).count <= 1, "more than one hero")
-        let amounts = [sb, bb, ante, pot, rake] + seats.map(\.stack)
-            + Streets.names.flatMap { streets[$0].actions }.flatMap { [$0.amount ?? 0, $0.by ?? 0] }
+        // built in steps with the type given: older compilers give up on the one-line sum
+        var amounts: [Double] = [sb, bb, ante, pot, rake]
+        amounts += seats.map(\.stack)
+        for action in Streets.names.flatMap({ streets[$0].actions }) {
+            amounts.append(Double(action.amount ?? 0))
+            amounts.append(Double(action.by ?? 0))
+        }
         try require(amounts.allSatisfy { $0.isFinite && $0 >= 0 && $0 < 1e12 }, "bad amounts")
         try require(bb > 0, "no big blind")
         let actions = Streets.names.flatMap { streets[$0].actions }
