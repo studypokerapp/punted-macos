@@ -103,8 +103,12 @@ public struct Replay: Sendable {
                 case .fold: s.folded.insert(who)
                 case .check: s.last[who] = a
                 case .shows: s.shown[who] = a.cards; s.last[who] = a
-                case .uncalledReturn: s.stacks[who, default: 0] += amount; s.pot -= amount; s.last[who] = a
-                case .collected: s.stacks[who, default: 0] += amount; s.pot -= amount; s.last[who] = a
+                case .uncalledReturn:
+                    s.stacks[who, default: 0] += amount; s.pot -= amount; s.last[who] = a
+                    s.bets[who] = s.bets[who].flatMap { round2($0 - amount) > 0 ? round2($0 - amount) : nil }
+                case .collected:
+                    s.stacks[who, default: 0] += amount; s.pot -= amount; s.last[who] = a
+                    s.bets = [:]
                 case .cashoutReceived: s.stacks[who, default: 0] += amount; s.last[who] = a
                 case .cashoutPaid: s.stacks[who, default: 0] -= amount
                 case .runout:

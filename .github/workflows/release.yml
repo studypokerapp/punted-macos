@@ -1,0 +1,19 @@
+# A tag such as v0.2.0 builds the app and keeps it as a download of the workflow run.
+# It is NOT signed or notarised and no release is published: that stays with `make release` on the owner's Mac.
+name: Build
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  app:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: brew install xcodegen && make app
+      - run: ditto -c -k --keepParent build/Punted.app Punted-unsigned.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Punted-unsigned
+          path: Punted-unsigned.zip

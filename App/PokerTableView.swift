@@ -53,7 +53,16 @@ struct PokerTableView: View {
 
     private func board(_ state: Replay.State, _ scale: CGFloat) -> some View {
         VStack(spacing: 6 * scale) {
-            CardsView(cards: state.board, width: 40 * scale, spacing: 4)
+            // Five places from the start, so the board has somewhere to land.
+            HStack(spacing: 5) {
+                ForEach(0..<5, id: \.self) { i in
+                    if i < state.board.count { CardView(card: state.board[i], width: 52 * scale) }
+                    else {
+                        RoundedRectangle(cornerRadius: 8 * scale).strokeBorder(.white.opacity(0.18), lineWidth: 1.5)
+                            .frame(width: 52 * scale, height: 52 * 1.36 * scale)
+                    }
+                }
+            }
             ForEach(state.runouts, id: \.label) { run in
                 HStack {
                     Text(run.label).font(.system(size: 11 * scale))
@@ -61,7 +70,7 @@ struct PokerTableView: View {
                 }
             }
             Text("\(replay.isRake(at: step, state) ? "Rake" : "Pot"): \(amounts.text(state.pot))")
-                .font(.system(size: 15 * scale, weight: .semibold))
+                .font(.system(size: 19 * scale, weight: .bold)).monospacedDigit()
         }
     }
 
@@ -94,27 +103,39 @@ struct PokerTableView: View {
                         Text("D").font(.system(size: 9 * scale, weight: .black)).foregroundStyle(.black)
                             .frame(width: 14 * scale, height: 14 * scale).background(Theme.accent, in: Circle())
                     }
-                    Text(player.name).font(.system(size: 12 * scale, weight: .semibold)).lineLimit(1)
+                    Text(title(player)).font(.system(size: max(11, 14 * scale), weight: .bold)).lineLimit(1)
                 }
-                Text(detailLine(player, state))
-                    .font(.system(size: 11 * scale)).foregroundStyle(Theme.muted).monospacedDigit()
+                Text(amounts.text(max(0, state.stacks[player.name] ?? 0)))
+                    .font(.system(size: max(11, 12.5 * scale), weight: .medium)).monospacedDigit()
+                // Real screen names are noise next to the position, so they stay small.
+                if !player.isHero && player.name != title(player) {
+                    Text(player.name).font(.system(size: 11 * scale)).foregroundStyle(Theme.muted).lineLimit(1)
+                }
             }
             .frame(width: 124 * scale).padding(.vertical, 3)
             .background(player.isHero ? Theme.raised : Theme.surface, in: RoundedRectangle(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 8)
-                .strokeBorder(state.actor == player.name ? Theme.accent : Theme.line, lineWidth: state.actor == player.name ? 2 : 1))
+            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(border(player, state), lineWidth: border(player, state) == Theme.line ? 1 : 2.5))
 
-            Text(folded ? "" : bubble(state.last[player.name]))
-                .font(.system(size: 11 * scale, weight: .medium)).foregroundStyle(Theme.accent).frame(height: 14 * scale)
+            let said = folded ? "Folded" : bubble(state.last[player.name])
+            Text(said)
+                .font(.system(size: max(11, 12 * scale), weight: .semibold))
+                .foregroundStyle(folded ? Theme.muted : Theme.bg)
+                .padding(.horizontal, 7).padding(.vertical, 1)
+                .background(folded ? .clear : won(player, state) ? Theme.win : Theme.accent, in: Capsule())
+                .opacity(said.isEmpty ? 0 : 1)
         }
-        .opacity(folded ? 0.4 : 1)
+        .opacity(folded ? 0.6 : 1)
     }
 
-    /// Shared hands name players by position, so don't print it twice.
-    private func detailLine(_ player: Player, _ state: Replay.State) -> String {
-        let stack = amounts.text(max(0, state.stacks[player.name] ?? 0))
-        guard let position = replay.positions[player.name], position != player.name else { return stack }
-        return "\(position) · \(stack)"
+    private func title(_ player: Player) -> String {
+        let position = replay.positions[player.name] ?? player.name
+        return player.isHero ? "You · \(position)" : position
+    }
+
+    private func won(_ player: Player, _ state: Replay.State) -> Bool { state.last[player.name]?.type == .collected }
+
+    private func border(_ player: Player, _ state: Replay.State) -> Color {
+        won(player, state) ? Theme.win : state.actor == player.name ? Theme.accent : Theme.line
     }
 
     private func bubble(_ action: Action?) -> String {

@@ -39,7 +39,7 @@ public struct Analysis: Sendable, Equatable {
 
 public enum Analyzer {
     /// Bump when the derived data changes, so stored hands get re-analysed.
-    public static let version = 1
+    public static let version = 5
 
     /// Suit-agnostic key for a starting hand, high rank first: ["Kd","Ah"] -> "AK".
     public static func rankKey(_ cards: [String]) -> String? {
