@@ -46,9 +46,8 @@ A copy you build yourself never checks for updates; get new versions with `git p
 Releases are GitHub Releases on `PUNTED_REPO` (set in `project.yml`, and built into every copy). The repository
 must be public. Set up once:
 
-1. In Xcode, Settings → Accounts → Manage Certificates → + → **Developer ID Application**.
-2. `xcrun notarytool store-credentials punted --apple-id <you@example.com> --team-id <TEAMID>`
-   (it asks for an app-specific password from account.apple.com).
+1. In Xcode, Settings → Accounts, sign in with the Apple Developer account. Xcode signs and notarises with it.
+2. Set `PUNTED_TEAM` in `project.yml` to your team id.
 3. `make update-key`, then commit `project.yml`. **Back up the private key** (`generate_keys -x <file>`):
    without it, installed copies cannot be updated.
 

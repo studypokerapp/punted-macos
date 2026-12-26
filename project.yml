@@ -65,6 +65,8 @@ targets:
         # Where releases are published. Built into every copy, so settle it before the first one.
         PUNTED_REPO: studypokerapp/punted-macos
         PUNTED_FEED_URL: https://github.com/$(PUNTED_REPO)/releases/latest/download/appcast.xml
+        # Apple Developer team that signs releases
+        PUNTED_TEAM: 233C9SAT6N
         # Public half of the update signing key, filled in by `make update-key`.
         SPARKLE_PUBLIC_KEY: "gj3PwGAGEad0tLDgna5aUlg70ajGI6thuI10TxrpB/w="
         # Only scripts/release.sh turns this on: a copy you build yourself never checks.
