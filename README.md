@@ -2,9 +2,9 @@
 
 A native replayer for GGPoker hand histories: Hold'em and Pot Limit Omaha.
 
-- Your hands live in a SQLite database on your Mac. No account, no server, no tracking.
-  The only network use is updating: a released copy fetches the version list from GitHub and downloads new versions.
-  Nothing about your hands is sent. You can turn the automatic check off in Settings.
+- Your hands live in a SQLite database on your Mac. No account, no server, and no tracking of how you use the app.
+  A released copy goes online to update itself: it fetches the version list from GitHub and downloads new versions.
+  Crash reports (Sentry) are off unless you turn on **Send crash reports** in Settings; they never include your hands, files or notes.
 - Import `.txt`, `.zip` or folders from the Import window, or drag and drop.
 - Keep the numbers for the filtered hands above the list (Settings, or ⌘⇧S), with the position that loses the most outlined.
 - Settings (⌘,): always show statistics, hands per page, which games are in the sidebar, and replay amounts.

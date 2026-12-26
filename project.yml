@@ -11,6 +11,10 @@ packages:
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
     from: "2.9.0"
+  # Crash reports, off unless the person turns them on. https://docs.sentry.io/platforms/apple/
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa
+    from: "9.0.0"
 targets:
   Punted:
     type: application
@@ -22,6 +26,8 @@ targets:
       - package: PuntedKit
         product: PuntedStore
       - package: Sparkle
+      - package: Sentry
+        product: Sentry
     info:
       path: build/Info.plist
       properties:
@@ -33,6 +39,7 @@ targets:
         SUEnableAutomaticChecks: true
         SUEnableInstallerLauncherService: true
         PuntedUpdates: $(PUNTED_UPDATES)
+        PuntedSentryDSN: $(PUNTED_SENTRY_DSN)
         LSApplicationCategoryType: public.app-category.utilities
         CFBundleDocumentTypes:
           - CFBundleTypeName: Punted hand
@@ -50,7 +57,7 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-write: true
-        # Only for checking and downloading updates. Nothing about your hands is sent.
+        # Only for updates, and crash reports if turned on. Nothing about your hands is sent.
         com.apple.security.network.client: true
         # Lets Sparkle's installer replace the sandboxed app.
         com.apple.security.temporary-exception.mach-lookup.global-name:
@@ -60,8 +67,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.punted.mac
         SWIFT_VERSION: "6.0"
-        MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "0.1.0"
+        MARKETING_VERSION: "0.1.1"
+        CURRENT_PROJECT_VERSION: "0.1.1"
         # Where releases are published. Built into every copy, so settle it before the first one.
         PUNTED_REPO: studypokerapp/punted-macos
         PUNTED_FEED_URL: https://github.com/$(PUNTED_REPO)/releases/latest/download/appcast.xml
@@ -71,6 +78,8 @@ targets:
         SPARKLE_PUBLIC_KEY: "gj3PwGAGEad0tLDgna5aUlg70ajGI6thuI10TxrpB/w="
         # Only scripts/release.sh turns this on: a copy you build yourself never checks.
         PUNTED_UPDATES: "NO"
+        # Where crash reports go (a public address, not a secret). Empty it in a fork. `$()` keeps "//" from starting a comment.
+        PUNTED_SENTRY_DSN: "https:/$()/6d07e3b6668fd2f8f25050fdc448e32c@o4506477545127936.ingest.us.sentry.io/4512666399735808"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # ad-hoc signing: anyone can build it without an Apple developer account
         CODE_SIGN_IDENTITY: "-"

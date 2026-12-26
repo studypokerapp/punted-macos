@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(Updates.self) private var updates
     @AppStorage("showStats") private var showStats = false
     @AppStorage("inBB") private var inBB = true
+    @AppStorage(Reports.key) private var sendCrashReports = false
 
     var body: some View {
         @Bindable var model = model
@@ -40,6 +41,15 @@ struct SettingsView: View {
                     Button("Check Now") { updates.check() }
                 } else {
                     Text("This copy was built from source, so it doesn't update itself.").foregroundStyle(Theme.muted)
+                }
+            }
+            if Reports.available {
+                Section("Crash reports") {
+                    Toggle(isOn: $sendCrashReports) {
+                        Text("Send crash reports")
+                        Text("Off unless you turn it on. A report says where Punted crashed and which Mac, macOS and version. Your hands stay on this Mac.")
+                    }
+                    .onChange(of: sendCrashReports) { _, on in Reports.apply(on) }
                 }
             }
             Section("Replay") {

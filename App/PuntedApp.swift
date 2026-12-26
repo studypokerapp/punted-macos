@@ -12,6 +12,8 @@ struct PuntedApp: App {
     @State private var model = AppModel()
     @State private var updates = Updates()
 
+    init() { Reports.apply() }
+
     var body: some Scene {
         Window("Punted", id: "main") {
             RootView()
